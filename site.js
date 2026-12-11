@@ -1,0 +1,7 @@
+// Shared by every page: icons and copy buttons.
+const I={bubble:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',phone:'<path d="M6.5 3.5h3l1.6 4.2-2.1 1.4a11 11 0 0 0 5.9 5.9l1.4-2.1 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>',draft:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>',doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',ext:'<path d="M8 16 16 8M10 8h6v6"/>',next:'<path d="M5 12h14M13 6l6 6-6 6"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'};
+const ic=(n,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+for(const el of document.querySelectorAll('[data-pre]'))el.insertAdjacentHTML('afterbegin',ic(el.dataset.pre));
+for(const el of document.querySelectorAll('[data-ic]'))el.insertAdjacentHTML('beforeend',ic(el.dataset.ic,'go'));
+const copy=(btn,text)=>{const l=btn.querySelector('.lbl')||btn,done=()=>{l.textContent='Copied'},fail=()=>{l.textContent='Select the text to copy'};try{navigator.clipboard.writeText(text).then(done,fail)}catch(err){fail()}};
+document.addEventListener('click',e=>{const cp=e.target.closest('[data-copy]');if(cp)copy(cp,cp.dataset.copy)});
