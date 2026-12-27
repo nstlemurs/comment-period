@@ -31,7 +31,7 @@ topicsEl.innerHTML=Object.entries(T).map(([k,v])=>`<button type="button" class="
 placesEl.innerHTML=['All','Federal','Arizona','California'].map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="${st.place===p}">${p}</button>`).join('');
 if(kindsEl)kindsEl.innerHTML=[['All','All'],['comment','Comment periods'],['law','Bills & laws']].map(([k,v])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.kind===k}">${v}</button>`).join('');
 };
-const card=it=>`<article class="note row-note ${it.place}" id="${it.id}"><div class="when">${whenBox(it)}</div><div><div class="meta">${tagsFor(it)}</div><h2><a href="${root}item/?id=${it.id}">${esc(it.headline||it.title)}</a></h2>${it.stand?`<p class="tagline ${it.stand[0]}">${it.stand[0]==='oppose'?'We oppose':'We support'}</p>`:''}<p>${esc(it.lines?it.lines.what:it.sum)}</p></div></article>`;
+const card=it=>`<article class="note row-note ${it.place}" id="${it.id}"><div class="when">${whenBox(it)}</div><div><div class="meta">${tagsFor(it)}</div><h2><a href="${root}item/?id=${it.id}">${esc(it.headline||it.title)}</a></h2>${it.stand?`<p class="tagline ${it.stand[0]}">${it.stand[0]==='oppose'?'We oppose':'We support'}</p>`:''}<p>${esc(it.short||it.sum)}</p></div></article>`;
 const listEl=document.getElementById('list'),countEl=document.getElementById('count');
 const draw=()=>{
 const q=st.q.trim().toLowerCase();
