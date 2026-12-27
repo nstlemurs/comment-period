@@ -2,11 +2,11 @@
 // and the Closed page (data-page="closed", data-root="../"). Card data is in items.js.
 {
 const page=document.body.dataset.page||'open';
-// Open now lists bills and laws, and comment periods that haven't closed. Closed lists the rest, newest first.
-const isOpen=it=>it.kind!=='comment'||left(it)>=0;
+// Open now lists open comment periods and pending bills, with the rest folded below. Closed lists that rest, newest first.
+const isOpen=it=>it.kind==='comment'?left(it)>=0:it.kind!=='law';
 const mine=items.filter(it=>(page==='closed')!==isOpen(it));
 const st={topics:new Set(),place:'All',kind:'All',q:'',date:''};
-try{const s=JSON.parse(localStorage.getItem('pd-filters')||'null');if(s){st.topics=new Set(s.topics||[]);st.place=s.place||'All';st.kind=s.kind||'All'}}catch(e){}
+if(page==='closed')try{const s=JSON.parse(localStorage.getItem('pd-filters')||'null');if(s){st.topics=new Set(s.topics||[]);st.place=s.place||'All';st.kind=s.kind||'All'}}catch(e){}
 const save=()=>{try{localStorage.setItem('pd-filters',JSON.stringify({topics:[...st.topics],place:st.place,kind:st.kind}))}catch(e){}};
 const open=items.filter(i=>i.kind==='comment'&&left(i)>=0);
 const soon=open.filter(i=>left(i)<=14).length;
@@ -27,6 +27,7 @@ const a=cols[0].d,b=cols[cols.length-1].d;document.getElementById('sh').textCont
 };
 const topicsEl=document.getElementById('topics'),placesEl=document.getElementById('places'),kindsEl=document.getElementById('kinds');
 const drawBar=()=>{
+if(!topicsEl)return;
 topicsEl.innerHTML=Object.entries(T).map(([k,v])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${st.topics.has(k)}">${v}</button>`).join('');
 placesEl.innerHTML=['All','Federal','Arizona','California'].map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="${st.place===p}">${p}</button>`).join('');
 if(kindsEl)kindsEl.innerHTML=[['All','All'],['comment','Comment periods'],['law','Bills & laws']].map(([k,v])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.kind===k}">${v}</button>`).join('');
@@ -37,8 +38,9 @@ const draw=()=>{
 const q=st.q.trim().toLowerCase();
 const rows=mine.filter(it=>(!st.topics.size||it.topics.some(t=>st.topics.has(t)))&&(st.place==='All'||it.place===st.place)&&(!kindsEl||st.kind==='All'||it.kind===st.kind)&&(!st.date||(st.date==='later'?it.kind==='comment'&&left(it)>maxD:it.due===st.date&&it.kind==='comment'))&&(!q||[it.title,it.off,it.decides,it.sum,it.also||''].join(' ').toLowerCase().includes(q)))
 .sort((a,b)=>{const ca=a.kind==='comment'&&left(a)>=0,cb=b.kind==='comment'&&left(b)>=0;if(ca!==cb)return ca?-1:1;return ca?left(a)-left(b):left(b)-left(a)});
-const nc=page==='open'?items.filter(it=>!isOpen(it)).length:0;
-listEl.innerHTML=(rows.length?rows.map(card).join(''):'<p class="empty">Nothing matches these filters. Try fewer topics, or clear filters.</p>')+(nc?`<p class="toclosed">${nc===1?'1 comment period has':nc+' comment periods have'} closed. <a href="${root}closed/">See closed comment periods</a></p>`:'');
+const done=page==='open'?items.filter(it=>!isOpen(it)).sort((a,b)=>b.due.localeCompare(a.due)):[];
+listEl.innerHTML=(rows.length?rows.map(card).join(''):'<p class="empty">Nothing matches these filters. Try fewer topics, or clear filters.</p>')+(done.length?`<details class="fold closed-fold"><summary>Closed (${done.length})</summary>${done.map(card).join('')}</details>`:'');
+if(!countEl)return;
 const dateNote=st.date?(st.date==='later'?' · closing later':` · closing ${M[day(st.date).getMonth()]} ${day(st.date).getDate()}`):'';
 countEl.textContent=`Showing ${rows.length} of ${mine.length}${dateNote}`;
 };
@@ -50,9 +52,9 @@ else if(p){st.place=p.dataset.p;save();all()}
 else if(k){st.kind=k.dataset.k;save();all()}
 else if(dy){st.date=st.date===dy.dataset.k?'':dy.dataset.k;all();listEl.scrollIntoView({behavior:'smooth',block:'start'})}
 });
-document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
+document.getElementById('q')?.addEventListener('input',e=>{st.q=e.target.value;draw()});
 const reset=()=>{st.topics.clear();st.place='All';st.kind='All';st.q='';st.date='';document.getElementById('q').value='';save();all()};
-document.getElementById('clear').addEventListener('click',reset);
+document.getElementById('clear')?.addEventListener('click',reset);
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawStrip,120)});
 all();
 // Old links to one card (…/#copper) now open that item's page.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comment Period</title>
-<meta name="claude:search" content="Comment Period is a civic tracker for open public comment periods and new laws on land, water, air and wildlife, federal and in Arizona and California. Each item has a plain-English summary, sourced key facts, who supports and opposes it, how to comment, and often a sourced draft comment to copy. Filter by topic, place and type, with a strip of closing dates; closed periods move to their own page. Cream page, espresso header, amber buttons, set in Lato.">
+<meta name="claude:search" content="Comment Period is a civic tracker for open public comment periods and new laws on land, water, air and wildlife, federal and in Arizona and California. Each item has a plain-English summary, sourced key facts, who supports and opposes it, how to comment, and often a sourced draft comment to copy. Open items are listed by closing date, with closed ones folded below. Cream page, espresso header, amber buttons, set in Lato.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
@@ -26,26 +26,6 @@
 </div>
 </div>
 </header>
-
-<section class="band" id="closing" aria-label="Closing dates">
-<div class="wrap">
-<div class="strip" aria-labelledby="sh">
-<h2 id="sh">When each comment period closes</h2>
-<p class="sub">Each dot is one comment period. Tap a column to list what closes that day.</p>
-<div class="days" id="days"></div>
-<div class="dl" id="dl"></div>
-<div class="key"><span><i style="background:var(--pF)"></i>Federal</span><span><i style="background:var(--pA)"></i>Arizona</span><span><i style="background:var(--pC)"></i>California</span></div>
-</div>
-</div>
-</section>
-
-<section class="bar band" style="padding-block:18px" aria-label="Filters">
-<div class="wrap">
-<div class="row"><b>Topic</b><span id="topics" class="row"></span></div>
-<div class="row"><b>Where</b><span id="places" class="row"></span><b style="margin-left:12px">Type</b><span id="kinds" class="row"></span></div>
-<div class="row"><label for="q" class="vh">Search</label><input id="q" type="search" placeholder="Search by name, place or agency" autocomplete="off"><button class="clear" id="clear" type="button">Clear filters</button><span class="count" id="count" aria-live="polite"></span></div>
-</div>
-</section>
 
 <main class="band" style="padding-top:8px">
 <div class="wrap"><div id="list"></div></div>
