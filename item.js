@@ -14,13 +14,15 @@ const answers=qa.map(([h,ps,src,list])=>`<section><h2>${esc(h)}</h2>${ps.map(x=>
 const fold=(title,body)=>`<details class="fold"><summary>${title}</summary>${body}</details>`;
 const pos=it.pos.map(([s,w,t,u])=>`<li><span class="st ${s.split(' ')[0]}">${s==='Concerns'?'Raised concerns':esc(s)}</span><span><b>${u?link([w,u]):esc(w)}</b> · ${esc(t)}</span></li>`).join('');
 const n=left(it),d=day(it.due);
-const due=it.kind==='law'?`Signed into law ${M[d.getMonth()]} ${d.getDate()}`:closed?`Comments closed ${M[d.getMonth()]} ${d.getDate()}`:`Comments close ${M[d.getMonth()]} ${d.getDate()} · ${n===0?'today':n===1?'1 day left':n+' days left'}`;
+const full=`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]}, ${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+const due=it.kind==='law'?`<b>Signed into law ${full}</b>`:closed?`<b>Comments closed ${full}</b>`:`<b>Comments close ${full}</b><span>${n===0?'Closes today':n===1?'1 day left':n+' days left'}${it.dueBy?` · by ${esc(it.dueBy)}`:''}</span>`;
 el.innerHTML=`<p class="back"><a href="${root}${closed?'closed/':''}">← All ${closed?'closed':'open'} items</a></p>
 <article class="item ${it.place}">
 <div class="meta">${tagsFor(it)}</div>
 <h1>${esc(name)}</h1>
-<p class="due${!closed&&n<=7&&it.kind!=='law'?' soon':''}">${due}${closed||it.kind==='law'?'':` <a href="#act">How to comment</a>`}</p>
+<p class="due${!closed&&n<=7&&it.kind!=='law'?' soon':''}">${due}</p>
 ${standBox(it)}
+${closed?'':`<a class="cta jump" href="#act">${ic(it.kind==='law'?'phone':'bubble')}${it.kind==='law'?'Tell Congress':'How to comment'}${ic('next','go down')}</a>`}
 ${answers}
 <section id="act">${weigh(it)}${hearingBox(it)}</section>
 ${it.qa?fold('More facts',`<ul class="facts">${it.facts.map(li).join('')}</ul>`):''}
