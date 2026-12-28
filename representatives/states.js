@@ -1,6 +1,7 @@
 // State facts and map shapes for the representatives page.
 // U.S. House seats: U.S. Census Bureau, 2020 apportionment.
-// Legislature seats: "State Partisan Composition", 2026, PDF supplied Dec. 27, 2026.
+// Legislature seats: National Conference of State Legislatures, "State Partisan Composition", 2026.
+// ncsl.org/about-state-legislatures/state-partisan-composition (PDF saved Dec. 27, 2026)
 // Assembly and General Assembly names: Census PL 94-171 technical documentation (2020).
 // House of Delegates: Maryland State Archives, Virginia General Assembly, West Virginia Legislature.
 // Shapes: Census Bureau cartographic boundaries (2017), from us-atlas 3.0.1 (ISC license).
