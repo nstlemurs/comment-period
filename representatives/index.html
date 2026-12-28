@@ -28,17 +28,22 @@
 <section class="band sec" id="reps" style="background:var(--panel);border-top:1px solid var(--line)">
 <div class="wrap">
 <h3>Who represents you</h3>
-<div class="who">
-<div><b>Congress</b><span>Every state has 2 U.S. senators. House seats go by population: 52 for California, 9 for Arizona. You have two senators and one representative, from your district. They write federal law and oversee agencies like EPA and the FAA.</span></div>
-<div><b>California</b><span>The Legislature has 40 state senators and 80 Assembly members, each elected from a district. You have one of each. They write state law.</span></div>
-<div><b>Arizona</b><span>The Legislature has 30 state senators and 60 state representatives. Each of the 30 legislative districts elects one senator and two representatives, so you have three state legislators.</span></div>
+<div class="who one">
+<div><b>Congress</b><span>Every state has 2 U.S. senators. House seats go by population. You have two senators and one representative, from your district. They write federal law and oversee agencies like EPA and the FAA.</span></div>
 </div>
+<h3>Your state legislature</h3>
+<p>State lawmakers write state law. Choose your state to see how many there are.</p>
+<div class="pick"><label for="state">Choose your state</label><select id="state"><option value="">Select a state</option></select></div>
+<div class="statemap">
+<svg id="usmap" viewBox="0 0 975 610" aria-hidden="true"></svg>
+<div class="statecard" id="statecard" aria-live="polite"></div>
+</div>
+<p class="src">U.S. House seats: <a href="https://www.census.gov/data/tables/time-series/dec/apportionment-data-text.html">U.S. Census Bureau, 2020 apportionment</a>. Washington, D.C., and the U.S. territories send non-voting members to the House.</p>
 <h3>Find them</h3>
 <ul class="links">
 <li><a class="btn" data-ic="ext" href="https://www.house.gov/representatives/find-your-representative">Find your U.S. representative</a>house.gov, by ZIP code</li>
 <li><a class="btn" data-ic="ext" href="https://www.senate.gov/senators/senators-contact.htm">Find your U.S. senators</a>senate.gov, by state</li>
-<li><a class="btn" data-ic="ext" href="https://findyourrep.legislature.ca.gov/">Find your California legislators</a>by address</li>
-<li><a class="btn" data-ic="ext" href="https://www.azleg.gov/findmylegislator/">Find your Arizona legislators</a>by address</li>
+<li><a class="btn" data-ic="ext" href="https://www.usa.gov/elected-officials">Find your state and local officials</a>usa.gov, any state</li>
 </ul>
 <p style="margin:18px 0 4px">Or call the U.S. Capitol switchboard and ask for your senator's or representative's office:</p>
 <div class="addr"><span class="phone">(202) 224-3121</span><button type="button" class="btn sm" data-pre="copy" data-copy="202-224-3121"><span class="lbl">Copy number</span></button></div>
@@ -66,5 +71,7 @@
 </footer>
 
 <script src="../site.js"></script>
+<script src="states.js"></script>
+<script src="map.js"></script>
 </body>
 </html>

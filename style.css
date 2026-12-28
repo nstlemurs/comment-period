@@ -280,3 +280,21 @@ html{scroll-behavior:smooth}
 .closed-fold{margin-top:24px}
 @media(max-width:600px){.row-note .when{gap:6px;padding-top:8px}.row-note .when .mo,.row-note .when .dd{font-size:16px;font-weight:700;line-height:1.4}.row-note .when .dd{color:var(--ink)}.row-note .when .left{font-size:14px;margin-left:8px}.row-note .when small{width:100%;margin:0}}
 @media(max-width:600px){.row-note .when .mo,.row-note .when .left,.row-note .when .left.soon{color:var(--ink)}}
+/* representatives page: state map on wide screens, menu and card everywhere */
+.who.one{grid-template-columns:minmax(0,1fr)}
+.pick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px}
+.pick label{font-weight:700}
+.pick select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.statemap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+#usmap{width:100%;height:auto;display:block}
+#usmap path{fill:var(--bg);stroke:var(--muted);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+#usmap path:hover{fill:var(--sage)}
+#usmap path.on{fill:var(--fed)}
+#usmap path.off{fill:var(--line);cursor:default}
+.statecard{background:var(--bg);border-top:4px solid var(--fed);border-radius:0 0 8px 8px;padding:16px}
+.statecard h4{font-size:22px;margin:0 0 8px}
+.statecard h5{font-size:14px;margin:12px 0 4px;color:var(--muted)}
+.statecard ul{list-style:none;margin:0;padding:0}
+.statecard p{font-size:14px;margin:8px 0}
+.src{font-size:13px;color:var(--muted);margin:10px 0 24px}
+@media(max-width:720px),(hover:none) and (max-height:500px){.statemap{grid-template-columns:minmax(0,1fr)}#usmap{display:none}}
