@@ -28,25 +28,32 @@
 <section class="band sec" id="reps" style="background:var(--panel);border-top:1px solid var(--line)">
 <div class="wrap">
 <h3>Who represents you</h3>
+<div class="congress">
 <div class="who one">
 <div><b>Congress</b><span>Every state has 2 U.S. senators. House seats go by population. You have two senators and one representative, from your district. They write federal law and oversee agencies like EPA and the FAA.</span></div>
+</div>
+<div class="findfed">
+<ul class="links">
+<li><a class="btn" data-ic="ext" href="https://www.house.gov/representatives/find-your-representative">Find your U.S. representative</a>house.gov, by ZIP code</li>
+<li><a class="btn" data-ic="ext" href="https://www.senate.gov/senators/senators-contact.htm">Find your U.S. senators</a>senate.gov, by state</li>
+</ul>
+<p style="margin:18px 0 4px">Or call the U.S. Capitol switchboard and ask for your senator's or representative's office:</p>
+<div class="addr"><span class="phone">(202) 224-3121</span><button type="button" class="btn sm" data-pre="copy" data-copy="202-224-3121"><span class="lbl">Copy number</span></button></div>
+</div>
 </div>
 <h3>Your state legislature</h3>
 <p>State lawmakers write state law. Choose your state to see how many there are.</p>
 <div class="pick"><label for="state">Choose your state</label><select id="state"><option value="">Select a state</option></select></div>
+<div class="row" id="mapnum" role="group" aria-label="Number shown on the map"><b>On the map</b><button type="button" class="chip" data-num="house">U.S. House seats</button><button type="button" class="chip" data-num="upper">State senators</button><button type="button" class="chip" data-num="lower">State house members</button></div>
 <div class="statemap">
-<svg id="usmap" viewBox="0 0 975 610" aria-hidden="true"></svg>
+<svg id="usmap" viewBox="0 0 1040 610" aria-hidden="true"></svg>
 <div class="statecard" id="statecard" aria-live="polite"></div>
 </div>
 <p class="src">U.S. House seats: <a href="https://www.census.gov/data/tables/time-series/dec/apportionment-data-text.html">U.S. Census Bureau, 2020 apportionment</a>. State legislature seats: <a href="https://www.ncsl.org/about-state-legislatures/state-partisan-composition">National Conference of State Legislatures, State Partisan Composition, 2026</a>. Washington, D.C., and the U.S. territories send non-voting members to the House.</p>
-<h3>Find them</h3>
+<h3>State and local officials</h3>
 <ul class="links">
-<li><a class="btn" data-ic="ext" href="https://www.house.gov/representatives/find-your-representative">Find your U.S. representative</a>house.gov, by ZIP code</li>
-<li><a class="btn" data-ic="ext" href="https://www.senate.gov/senators/senators-contact.htm">Find your U.S. senators</a>senate.gov, by state</li>
 <li><a class="btn" data-ic="ext" href="https://www.usa.gov/elected-officials">Find your state and local officials</a>usa.gov, any state</li>
 </ul>
-<p style="margin:18px 0 4px">Or call the U.S. Capitol switchboard and ask for your senator's or representative's office:</p>
-<div class="addr"><span class="phone">(202) 224-3121</span><button type="button" class="btn sm" data-pre="copy" data-copy="202-224-3121"><span class="lbl">Copy number</span></button></div>
 </div>
 </section>
 
