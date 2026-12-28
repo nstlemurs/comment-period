@@ -13,7 +13,7 @@ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 
 gavel:'<path d="m9 8 5-5 4 4-5 5zM11.5 9.5 4 17l2.5 2.500L14 12M13 21h8"/>',
 scale:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/>',
 search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>'});
-const INSTAGRAM=''; // paste the account's full link here to show it in every footer
+const INSTAGRAM='https://www.instagram.com/natmigrates'; // shown in every footer
 const ic=(n,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 for(const el of document.querySelectorAll('[data-pre]'))el.insertAdjacentHTML('afterbegin',ic(el.dataset.pre));
 for(const el of document.querySelectorAll('[data-ic]'))el.insertAdjacentHTML('beforeend',ic(el.dataset.ic,'go'));
