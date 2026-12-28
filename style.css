@@ -278,3 +278,5 @@ html{scroll-behavior:smooth}
 .fold .docs{border:0;padding:0;margin-top:0}
 .item>.fine{margin-top:18px}
 .closed-fold{margin-top:24px}
+@media(max-width:600px){.row-note .when{gap:6px;padding-top:8px}.row-note .when .mo,.row-note .when .dd{font-size:16px;font-weight:700;line-height:1.4}.row-note .when .dd{color:var(--ink)}.row-note .when .left{font-size:14px;margin-left:8px}.row-note .when small{width:100%;margin:0}}
+@media(max-width:600px){.row-note .when .mo,.row-note .when .left,.row-note .when .left.soon{color:var(--ink)}}
