@@ -6,7 +6,7 @@ const show=name=>{
   if(!s){card.innerHTML='<p>Choose a state to see how many people represent it.</p>';return}
   const row=(n,l)=>`<li><b>${n}</b> ${l}</li>`;
   card.innerHTML=`<h4>${name}</h4><h5>In Congress</h5><ul>${row(2,'U.S. senators')}${row(s.house,s.house===1?'U.S. representative':'U.S. representatives')}</ul><h5>In the state legislature</h5>`
-    +(s.upper?`<ul>${row(s.upper,'state senators')}${row(s.lower,s.lowerName)}</ul><p>${s.note||''}</p>`:'<p>Seat counts for this state are being added.</p>')
+    +`<ul>${row(s.upper,'state senators')}${s.lower?row(s.lower,s.lowerName):''}</ul>`+(s.note?`<p>${s.note}</p>`:'')
     +`<a class="btn sm" href="${s.find||'https://www.usa.gov/elected-officials'}">Find your state legislators${ic('ext','go')}</a>`;
 };
 const mark=name=>{for(const p of map.children)p.classList.toggle('on',p.dataset.state===name)};
