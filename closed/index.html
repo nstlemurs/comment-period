@@ -2,19 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6EEDF">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Closed comment periods | Comment Period</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body data-page="closed" data-root="../">
-<header class="top band">
+<header class="top">
 <div class="wrap">
 <nav aria-label="Main">
 <a class="brand" href="../" aria-label="Comment Period home">COMMENT<i>.</i></a>
-<a href="../">Open now</a><a href="../closed/" aria-current="page">Closed</a><a href="../representatives/">Your representatives</a><a href="../how-decisions-get-made/">How decisions get made</a><a href="../about/">About</a>
+<button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+<div class="navlinks" id="menu"><a href="../">Open now</a><a href="../closed/" aria-current="page">Closed</a><a href="../representatives/">Your representatives</a><a href="../how-decisions-get-made/">How decisions get made</a><a href="../about/">About</a></div>
 </nav>
 <div class="hero">
 <div>
@@ -25,20 +29,29 @@
 </div>
 </header>
 
-<section class="bar band" style="padding-block:18px" aria-label="Filters">
+<section class="filterbar" aria-label="Filters">
 <div class="wrap">
-<div class="row"><b>Topic</b><span id="topics" class="row"></span></div>
-<div class="row"><b>Where</b><span id="places" class="row"></span></div>
-<div class="row"><label for="q" class="vh">Search</label><input id="q" type="search" placeholder="Search by name, place or agency" autocomplete="off"><button class="clear" id="clear" type="button">Clear filters</button><span class="count" id="count" aria-live="polite"></span></div>
+<div class="filterrow"><button type="button" class="btn" id="filterbtn" data-pre="filter" aria-expanded="false" aria-controls="filters"><span class="lbl">Filter</span></button><span class="count" id="count" aria-live="polite"></span></div>
+<div id="filters" class="panel" hidden>
+<label for="q" class="vh">Search</label><input id="q" type="search" placeholder="Search by name, place or agency" autocomplete="off">
+<h2>Topic</h2><div id="topics" class="topics"></div>
+<h2>Where</h2><div id="places" class="row"></div>
+<div class="row"><button class="clear" id="clear" type="button">Clear filters</button><button class="btn solid" id="done" type="button">Show results</button></div>
+</div>
 </div>
 </section>
 
-<main class="band" style="padding-top:8px">
+<main>
 <div class="wrap"><div id="list"></div></div>
 </main>
 
-<footer class="band" style="padding-block:24px">
-<div class="wrap"><p>Comment Period is a beta preview. Items added earlier were checked against official sources on Dec. 11, 2026. New items and the lead deadline were checked on Dec. 27, 2026. Dates and counts change, so confirm on the linked source before you act.</p></div>
+<footer>
+<div class="wrap">
+<a class="brand" href="../">COMMENT<i>.</i></a>
+<nav aria-label="Footer" class="footlinks"><a href="../">Open now</a><a href="../closed/" aria-current="page">Closed</a><a href="../representatives/">Your representatives</a><a href="../how-decisions-get-made/">How decisions get made</a><a href="../about/">About</a></nav>
+<div id="social"></div>
+<p>Beta. Last updated Dec. 27, 2026. Check dates at the official source before you act.</p>
+</div>
 </footer>
 
 <script src="../site.js"></script>
